@@ -10,6 +10,16 @@ letterButton.addEventListener("click", () => {
   letterButton.setAttribute("aria-expanded", "true");
   summary.focus({ preventScroll: true });
   wish.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth" });
+
+  
+  const song = document.querySelector("#birthday-song");
+const player = document.querySelector("#birthday-song-player");
+
+if (song.hidden) {
+  song.hidden = false;
+  player.src = "https://www.youtube.com/embed/dIXkFnjz0IE?autoplay=1";
+}
+  
 });
 
 let reveal;
