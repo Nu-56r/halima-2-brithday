@@ -12,13 +12,13 @@ letterButton.addEventListener("click", () => {
   wish.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth" });
 
   
-  const song = document.querySelector("#birthday-song");
-const player = document.querySelector("#birthday-song-player");
+  const birthdaySong = document.querySelector("#birthday-song");
 
-if (song.hidden) {
-  song.hidden = false;
-  player.src = "https://www.youtube.com/embed/dIXkFnjz0IE?autoplay=1";
-}
+summary.addEventListener("click", () => {
+  if (!wish.open) {
+    birthdaySong.play().catch(console.warn);
+  }
+});
   
 });
 
