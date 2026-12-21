@@ -16,7 +16,7 @@
     <section id="story" class="chapter" aria-labelledby="story-title">
       <figure>
         <div class="childhood-frame">
-          <img src="childhood.png" width="1047" height="1280" alt="লাল পোশাকে হালিমার ছোটবেলার ছবি">
+          <img src="childhood.webp" fetchpriority="high" width="1047" height="1280" alt="লাল পোশাকে হালিমার ছোটবেলার ছবি">
         </div>
         <figcaption>ছবিতে যে মেয়েটা আছে, তার নাম হালিমা তুস সাদিয়া। নামটাও তার মতোই সুন্দর, মাশাআল্লাহ।</figcaption>
       </figure>
@@ -38,7 +38,7 @@
       </summary>
       <section class="chapter second" aria-labelledby="wish-title">
       <figure>
-        <img src="portrait.png" width="960" height="1280" alt="জানালার পাশে বসে থাকা হালিমার ছবি" loading="lazy">
+        <img src="portrait.webp" decoding="async" width="960" height="1280" alt="জানালার পাশে বসে থাকা হালিমার ছবি" loading="lazy">
       </figure>
       <div class="letter">
         <h2 id="wish-title" lang="en">Happy Birthday!</h2>
@@ -63,7 +63,7 @@
           সমুদ্রও তোমার মতো রহস্যময়।
         </p>
         <img src="sea-memory.webp" alt="সমুদ্রের ধারে ভেজা বালিতে লেখা HTS" width="1200" height="1600" loading="lazy" style="display:block;width:min(100%,26rem);height:auto;margin:auto;border-radius:12px">
-        <video id="sea-song" src="sea-memory.mp4" preload="auto" playsinline hidden></video>
+        <audio id="sea-song" src="sea-song.mp3" preload="none" hidden></audio>
       </section>
     </details>
  <video
@@ -80,22 +80,22 @@
       seaLetter.hidden = false;
     });
 
-    const seaVideo = document.querySelector("#sea-song");
+    const seaSong = document.querySelector("#sea-song");
     const originalSong = document.querySelector("#birthday-song");
 
     seaLetter.querySelector("summary").addEventListener("click", () => {
       if (seaLetter.open) {
-        seaVideo.pause();
+        seaSong.pause();
         return;
       }
 
       originalSong.pause();
-      seaVideo.play().catch(console.warn);
+      seaSong.play().catch(console.warn);
     });
 
-    originalSong.addEventListener("play", () => seaVideo.pause());
+    originalSong.addEventListener("play", () => seaSong.pause());
     seaLetter.addEventListener("toggle", () => {
-      if (!seaLetter.open) seaVideo.pause();
+      if (!seaLetter.open) seaSong.pause();
     });
   </script>
 </body>
